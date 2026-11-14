@@ -93,7 +93,7 @@ app.get("/api/projects", async (req, res) => {
 
 app.post("/api/projects", authMiddleware, upload.single("image"), async (req, res) => {
   try {
-    const { title, description, tech, link, github, role, company, location, period, order } = req.body;
+    const { title, description, tech, link, github, role, company, location, period, order, side } = req.body;
     let imageUrl = "";
     if (req.file) {
       imageUrl = await fileToDataUrl(req.file);
@@ -108,6 +108,7 @@ app.post("/api/projects", authMiddleware, upload.single("image"), async (req, re
       company: company || "",
       location: location || "",
       period: period || "",
+      side: side === "ai" ? "ai" : "fullstack",
       imageUrl,
       order: parseInt(order) || 0,
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -120,7 +121,7 @@ app.post("/api/projects", authMiddleware, upload.single("image"), async (req, re
 
 app.put("/api/projects/:id", authMiddleware, upload.single("image"), async (req, res) => {
   try {
-    const { title, description, tech, link, github, role, company, location, period, order } = req.body;
+    const { title, description, tech, link, github, role, company, location, period, order, side } = req.body;
     const updateData = {
       title,
       description,
@@ -131,6 +132,7 @@ app.put("/api/projects/:id", authMiddleware, upload.single("image"), async (req,
       company: company || "",
       location: location || "",
       period: period || "",
+      side: side === "ai" ? "ai" : "fullstack",
       order: parseInt(order) || 0,
     };
     if (req.file) {

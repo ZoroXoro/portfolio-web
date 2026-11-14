@@ -1,4 +1,5 @@
 import { capabilities, stack } from "@/data/site";
+import Cut from "../dojo/cut";
 import { shippedSites } from "@/data/shipped-sites";
 import type { Specimen } from "@/lib/portfolio";
 import { TransitionLink } from "../transition-link";
@@ -12,11 +13,11 @@ function proofs(keywords: readonly string[], specimens: Specimen[]) {
 
 export default function Capabilities({ specimens }: { specimens: Specimen[] }) {
   return (
-    <section id="capabilities" aria-labelledby="cap-title" className="scroll-mt-16 bg-secondary py-[var(--section)]">
+    <section id="capabilities" aria-labelledby="cap-title" className="lacquer scroll-mt-16 py-[var(--section)]">
       <div className="shell">
         <div className="grid gap-x-6 gap-y-4 border-t border-rule pt-5 lg:grid-cols-12">
-          <h2 id="cap-title" className="wide text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold tracking-[-0.02em] lg:col-span-5">
-            What I build
+          <h2 id="cap-title" className="brush text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-5">
+            <Cut>What I build</Cut>
           </h2>
           <p className="max-w-[52ch] text-muted-foreground lg:col-span-6 lg:col-start-7 lg:pt-2">
             Four kinds of work, each linked to the client projects that show it.
@@ -64,7 +65,9 @@ export default function Capabilities({ specimens }: { specimens: Specimen[] }) {
         </ol>
 
         <div id="stack" className="mt-[var(--section)] grid gap-x-6 gap-y-4 border-t border-rule pt-5 lg:grid-cols-12">
-          <h2 className="wide text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold tracking-[-0.02em] lg:col-span-5">Tools I use</h2>
+          <h2 className="brush text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-5">
+            <Cut>Tools I use</Cut>
+          </h2>
           <p className="max-w-[52ch] text-muted-foreground lg:col-span-6 lg:col-start-7 lg:pt-2">
             What I reach for in client work and my own builds, grouped by the layer it lives in.
           </p>

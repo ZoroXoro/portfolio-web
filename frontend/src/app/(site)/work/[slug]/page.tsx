@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Attest from "@/components/site/attest";
 import Outbound from "@/components/site/outbound";
 import Plate from "@/components/site/plate";
-import { Num } from "@/components/site/specimen";
+import { Cord, Num } from "@/components/site/specimen";
+import BladeStrip from "@/components/site/dojo/strip";
 import { TransitionLink } from "@/components/site/transition-link";
 import { getSpecimen, getSpecimens } from "@/lib/portfolio";
 
@@ -38,7 +39,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
       </TransitionLink>
 
       <header className="mt-8 grid gap-x-6 gap-y-3 border-t border-rule pt-5 lg:grid-cols-12">
-        <h1 className="wide text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.025em] lg:col-span-9">
+        <h1 className="brush text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] lg:col-span-9">
           <Num n={s.number} />
           {s.title}
         </h1>
@@ -49,6 +50,8 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
         )}
       </header>
 
+      <BladeStrip id={s.side === "ai" ? "enma" : "wado"} className="mt-4" />
+
       <Plate specimen={s} priority sizes="(min-width: 1280px) 1240px, 100vw" className="mt-10" />
 
       <div className="mt-12 grid gap-x-6 gap-y-12 lg:grid-cols-12">
@@ -57,7 +60,8 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
             <p key={p.slice(0, 32)}>{p}</p>
           ))}
         </div>
-        <aside aria-label="Project record" className="lg:col-span-4 lg:col-start-9">
+        <aside aria-label="Project record" className="hinoki relative mt-10 self-start p-6 lg:col-span-4 lg:col-start-9 lg:mt-12">
+          <Cord />
           <Attest
             rows={[
               { label: "Role", value: s.role },

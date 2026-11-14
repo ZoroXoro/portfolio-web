@@ -16,6 +16,16 @@ export function Num({ n }: { n: string }) {
   );
 }
 
+/** The hemp cord and nail a plaque hangs from. */
+export function Cord() {
+  return (
+    <svg aria-hidden viewBox="0 0 100 40" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 -top-10 h-10 w-full overflow-visible">
+      <path d="M14 40 L50 3 L86 40" fill="none" stroke="#c9b98f" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      <circle cx="50" cy="3" r="3.5" fill="#11110f" stroke="#c9b98f" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
 function rows(s: SpecimenData) {
   return [
     { label: "Role", value: s.role },
@@ -25,12 +35,16 @@ function rows(s: SpecimenData) {
   ];
 }
 
-/** Live work gets the full plate and seal; work without a public link sits in the compact pair. */
+/** Live work hangs as a full signboard with its seal; work without a public link hangs as a pair of name plaques. */
 export function FeatureSpecimen({ s, first }: { s: SpecimenData; first?: boolean }) {
   const detail = `/work/${s.slug}`;
   return (
-    <article id={s.slug} className="grid scroll-mt-24 gap-x-6 gap-y-7 border-b border-border py-12 first:pt-4 lg:grid-cols-12">
-      <TransitionLink href={detail} className="group block lg:col-span-8" aria-label={`${s.title}: read the project`}>
+    <article
+      id={s.slug}
+      className="hinoki relative mt-16 grid scroll-mt-28 gap-x-8 gap-y-7 p-[clamp(1rem,2.4vw,2rem)] lg:grid-cols-12"
+    >
+      <Cord />
+      <TransitionLink href={detail} className="group block lg:col-span-7" aria-label={`${s.title}: read the project`}>
         <Plate
           specimen={s}
           priority={first}
@@ -39,7 +53,7 @@ export function FeatureSpecimen({ s, first }: { s: SpecimenData; first?: boolean
         />
       </TransitionLink>
 
-      <div className="flex flex-col lg:col-span-4">
+      <div className="flex flex-col lg:col-span-5">
         <h3 className="wide text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.1] tracking-[-0.015em]">
           <TransitionLink href={detail} className="hover:underline">
             <Num n={s.number} />
@@ -67,7 +81,8 @@ export function FeatureSpecimen({ s, first }: { s: SpecimenData; first?: boolean
 export function CompactSpecimen({ s }: { s: SpecimenData }) {
   const detail = `/work/${s.slug}`;
   return (
-    <article id={s.slug} className="flex scroll-mt-24 flex-col">
+    <article id={s.slug} className="hinoki relative flex scroll-mt-28 flex-col p-[clamp(1rem,2.2vw,1.5rem)]">
+      <Cord />
       <TransitionLink href={detail} className="group block" aria-label={`${s.title}: read the project`}>
         <Plate
           specimen={s}
@@ -96,19 +111,26 @@ export function CompactSpecimen({ s }: { s: SpecimenData }) {
   );
 }
 
-export function SpecimenList({ specimens }: { specimens: SpecimenData[] }) {
+/** `priority` preloads the first plate; only the list nearest the top of the page should set it. */
+/** `fill` hangs a blank plaque in an unpaired slot, so a sparse wall reads as waiting rather than empty. */
+export function SpecimenList({ specimens, priority, fill }: { specimens: SpecimenData[]; priority?: boolean; fill?: boolean }) {
   const featured = specimens.filter((s) => s.live);
   const compact = specimens.filter((s) => !s.live);
   return (
     <>
       {featured.map((s, i) => (
-        <FeatureSpecimen key={s.id} s={s} first={i === 0} />
+        <FeatureSpecimen key={s.id} s={s} first={priority && i === 0} />
       ))}
       {compact.length > 0 && (
-        <div className={cn("grid gap-x-6 gap-y-16 pt-12 sm:grid-cols-2")}>
+        <div className={cn("grid gap-x-8 gap-y-20 pt-16 sm:grid-cols-2")}>
           {compact.map((s) => (
             <CompactSpecimen key={s.id} s={s} />
           ))}
+          {fill && compact.length % 2 === 1 && (
+            <div aria-hidden className="hinoki-blank relative hidden sm:block">
+              <Cord />
+            </div>
+          )}
         </div>
       )}
     </>

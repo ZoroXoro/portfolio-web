@@ -8,11 +8,11 @@ export default function Footer({ profile }: { profile: Profile }) {
     { label: "LinkedIn", href: profile.linkedin },
   ];
   return (
-    <footer className="bg-foreground text-background">
-      <div className="shell grid gap-10 border-t border-background/20 py-12 md:grid-cols-12">
+    <footer className="lacquer">
+      <div className="shell grid gap-10 border-t border-foreground/20 py-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="mark text-[2.5rem]">{site.mark}</p>
-          <p className="mt-3 text-background/70">Designed and built by {site.brand}.</p>
+          <p className="brush text-[2.75rem] leading-none">{site.mark}</p>
+          <p className="mt-3 text-foreground/70">Designed and built by {site.brand}.</p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
           <ul className="space-y-1">
@@ -40,7 +40,7 @@ export default function Footer({ profile }: { profile: Profile }) {
               </li>
             ))}
           </ul>
-          <p className="label text-background/60">© {new Date().getFullYear()} {site.brand} · {site.contact.location}</p>
+          <p className="label text-foreground/60">© {new Date().getFullYear()} {site.brand} · {site.contact.location}</p>
         </div>
       </div>
     </footer>

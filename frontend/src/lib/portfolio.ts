@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { shippedSites } from "@/data/shipped-sites";
 import { enDashRange, formatLooseDate, imageSize, slugify } from "./content-utils";
 
 // Server-side reads of the admin-managed content. Pages are ISR-cached, so a cold
@@ -18,6 +19,7 @@ interface ApiProject {
   company?: string;
   location?: string;
   period?: string;
+  side?: string;
   order?: number;
 }
 
@@ -48,8 +50,11 @@ export interface OutboundLink {
   host: string;
 }
 
+export type Side = "fullstack" | "ai";
+
 export interface Specimen {
   id: string;
+  side: Side;
   slug: string;
   number: string;
   title: string;
@@ -136,10 +141,13 @@ async function loadSpecimens(): Promise<(Specimen & { imageData: string | null }
   const data = await getJSON<ApiProject[]>("/projects");
   if (!Array.isArray(data)) return null;
 
+  // Records saved before sides existed have none and count as full-stack
+  const sideOf = (p: ApiProject): Side => (p.side === "ai" ? "ai" : "fullstack");
   const seen = new Map<string, number>();
   return [...data]
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .sort((a, b) => Number(sideOf(a) === "ai") - Number(sideOf(b) === "ai") || (a.order ?? 0) - (b.order ?? 0))
     .map((p, i) => {
+      const side = sideOf(p);
       const base = slugify(p.title) || p.id.toLowerCase();
       const count = seen.get(base) ?? 0;
       seen.set(base, count + 1);
@@ -147,8 +155,10 @@ async function loadSpecimens(): Promise<(Specimen & { imageData: string | null }
       const image = p.imageUrl?.trim() || "";
       return {
         id: p.id,
+        side,
         slug,
-        number: String(i + 1).padStart(2, "0"),
+        // The live-site index closes the full-stack side, so AI numbers continue after it
+        number: String(i + 1 + (side === "ai" ? shippedSites.length : 0)).padStart(2, "0"),
         title: p.title.trim(),
         paragraphs: p.description.split(/\n+/).map((s) => s.trim()).filter(Boolean),
         tech: (p.tech ?? []).filter(Boolean).map(techName),

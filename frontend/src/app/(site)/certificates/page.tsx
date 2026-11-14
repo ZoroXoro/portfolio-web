@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Cut from "@/components/site/dojo/cut";
 import { getCertificates } from "@/lib/portfolio";
 
 export const revalidate = 300;
@@ -16,8 +17,8 @@ export default async function CertificatesPage() {
         Back to About
       </Link>
       <div className="mt-8 grid gap-x-6 gap-y-4 border-t border-rule pt-5 lg:grid-cols-12">
-        <h1 className="wide text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.025em] lg:col-span-6">
-          Certificates
+        <h1 className="brush text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.05] lg:col-span-6">
+          <Cut intro>Certificates</Cut>
         </h1>
         <p className="max-w-[48ch] text-muted-foreground lg:col-span-5 lg:col-start-8 lg:pt-3">
           Courses and job simulations completed alongside client work. Each opens the original certificate.

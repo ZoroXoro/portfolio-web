@@ -23,11 +23,7 @@ export default function Plate({
 
   if (!specimen.plate) {
     return (
-      <div style={style} className={cn(frame, "grid aspect-[16/10] place-items-center", className)}>
-        <span className="mark text-[clamp(2.5rem,8vw,5rem)] text-border" aria-hidden>
-          {specimen.number}
-        </span>
-      </div>
+      <div style={style} aria-hidden className={cn(frame, "aspect-[16/10]", className)} />
     );
   }
 

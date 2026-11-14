@@ -28,8 +28,8 @@ Builds and ships whole products for real clients end to end — marketplace app,
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router, React 19, Tailwind CSS 4, motion; frontend in `frontend/`, backend in `backend/`.
-- Project records: title, description, tech[], link, github, imageUrl (often a base64 data URL), role, company, location, period, order. There are no structured case-study fields (problem, outcome); detail pages may only present what these fields hold.
+- Next.js 16 App Router, React 19, Tailwind CSS 4, motion; three.js + @react-three/fiber for the procedural 3D swords, Lenis for smooth scroll; CSS scroll-driven animations for the title cut and shoji reveal. Frontend in `frontend/`, backend in `backend/`.
+- Project records: title, description, tech[], link, github, imageUrl (often a base64 data URL), role, company, location, period, side ("ai" or "fullstack"; records without one count as full-stack), order. The homepage splits Work into a Full-stack side (with the live-site index) followed by an AI side. There are no structured case-study fields (problem, outcome); detail pages may only present what these fields hold.
 - Resume: the admin-uploaded resume (profile.resumeUrl) wins; `public/resume.pdf` is the fallback.
 - Undecided: whether the resume-only AI projects (PDF Knowledge Assistant, CityBot) get admin entries with links/screenshots.
 
@@ -38,6 +38,7 @@ Builds and ships whole products for real clients end to end — marketplace app,
 - Public brand name is **ZORO** (wordmark `ZORO`). The legal name "Harsh Kamble" appears once on the site (About and page metadata) for searchability; the resume PDF keeps its original contents. (Confirmed.)
 - Browser title pattern: `Zoro — Developer & Creative Technologist`.
 - Voice: concise, specific, human; no marketing jargon or inflated claims.
+- Theme (confirmed 2026-11-07): a named homage to Roronoa Zoro from One Piece, the owner's nickname. Drawings and 3D models are original and procedural; no official One Piece art, logos or character likeness. Zoro's three swords map to the work: Wado Ichimonji = full-stack projects, Sandai Kitetsu = live client sites, Enma = AI engineering (the blade still being mastered). Facts and swords share the first screen; any intro stays under ~1.5s and never blocks content.
 
 ## Evidence on Hand
 
@@ -54,7 +55,7 @@ Builds and ships whole products for real clients end to end — marketplace app,
 2. Every claim traces to the admin data or the resume.
 3. One action away from contact or resume, from anywhere.
 4. The admin stays the single place content changes; the site never needs a code edit to add a project.
-5. Craft is shown through restraint and precision, not effects.
+5. Craft is shown through precision. Motion and 3D carry the theme but never hide or delay the facts, and every 3D element has a readable twin in the page.
 
 ## Accessibility & Inclusion
 

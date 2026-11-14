@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/data/site";
 import { cn } from "@/lib/utils";
+import Seal from "./seal";
 
 export default function Header() {
   const pathname = usePathname();
@@ -70,7 +71,7 @@ export default function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200",
-        solid ? "border-b border-border bg-background" : "border-b border-transparent bg-transparent"
+        solid ? "lacquer border-b border-border" : "border-b border-transparent bg-transparent"
       )}
     >
       <div className="shell flex h-16 items-center justify-between gap-6">
@@ -78,15 +79,15 @@ export default function Header() {
           href="/"
           aria-label={`${site.brand}, home`}
           className={cn(
-            "mark text-[1.375rem] transition-opacity duration-200 focus-visible:opacity-100",
+            "brush text-[1.625rem] leading-none transition-opacity duration-200 focus-visible:opacity-100",
             condensed ? "opacity-100" : "pointer-events-none opacity-0"
           )}
         >
           {site.mark}
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-7">
             {nav.map((item) => (
               <li key={item.id}>
                 <a
@@ -115,7 +116,7 @@ export default function Header() {
             )}
             aria-hidden={!condensed}
           >
-            <span aria-hidden className="size-1.5 bg-foreground" />
+            <Seal size={13} />
             Available for roles &amp; projects
           </p>
           <a
@@ -132,7 +133,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="-mr-2 inline-flex h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold md:hidden"
+            className="-mr-2 inline-flex h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold lg:hidden"
           >
             {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
             Menu
@@ -141,7 +142,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div ref={panel} id="site-menu" className="border-t border-border bg-background md:hidden">
+        <div ref={panel} id="site-menu" className="lacquer border-t border-border lg:hidden">
           <nav aria-label="Primary" className="shell py-2">
             <ul>
               {nav.map((item) => (
@@ -164,7 +165,7 @@ export default function Header() {
               </li>
             </ul>
             <p className="flex items-center gap-2 pb-4 pt-2 text-sm text-muted-foreground">
-              <span aria-hidden className="size-1.5 bg-foreground" /> Available for roles &amp; projects
+              <Seal size={13} /> Available for roles &amp; projects
             </p>
           </nav>
         </div>

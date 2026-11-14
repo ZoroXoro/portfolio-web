@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Cut from "../dojo/cut";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { about, site } from "@/data/site";
@@ -24,8 +25,8 @@ export default function About({ certificateCount }: { certificateCount: number |
         </figure>
 
         <div className="lg:col-span-7 lg:col-start-6">
-          <h2 id="about-title" className="wide border-t border-rule pt-5 text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold tracking-[-0.02em]">
-            How I work
+          <h2 id="about-title" className="brush border-t border-rule pt-5 text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05]">
+            <Cut>How I work</Cut>
           </h2>
           <div className="mt-6 max-w-[62ch] space-y-5 text-[1.1875rem] leading-[1.6]">
             {about.approach.map((p) => (

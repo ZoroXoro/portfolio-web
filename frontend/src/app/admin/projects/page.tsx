@@ -22,6 +22,7 @@ interface Project {
   company?: string;
   location?: string;
   period?: string;
+  side?: string;
   order: number;
 }
 
@@ -35,6 +36,7 @@ const emptyProject = {
   company: "",
   location: "",
   period: "",
+  side: "fullstack",
   order: "0",
 };
 
@@ -79,6 +81,7 @@ export default function AdminProjectsPage() {
       company: project.company || "",
       location: project.location || "",
       period: project.period || "",
+      side: project.side === "ai" ? "ai" : "fullstack",
       order: String(project.order),
     });
     setEditingId(project.id);
@@ -100,6 +103,7 @@ export default function AdminProjectsPage() {
       formData.append("company", form.company);
       formData.append("location", form.location);
       formData.append("period", form.period);
+      formData.append("side", form.side);
       formData.append("order", form.order);
       if (imageFile) formData.append("image", imageFile);
 
@@ -193,6 +197,18 @@ export default function AdminProjectsPage() {
                       className="mt-1"
                     />
                   </div>
+                </div>
+                <div>
+                  <Label htmlFor="project-side">Side</Label>
+                  <select
+                    id="project-side"
+                    value={form.side}
+                    onChange={(e) => setForm({ ...form, side: e.target.value })}
+                    className="mt-1 h-8 w-full rounded-lg border border-input bg-transparent px-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
+                  >
+                    <option value="fullstack">Full-stack development</option>
+                    <option value="ai">AI engineering</option>
+                  </select>
                 </div>
                 <div>
                   <Label>Description *</Label>
@@ -315,6 +331,7 @@ export default function AdminProjectsPage() {
               />
             )}
             <div className="flex-1 min-w-0">
+              <p className="label text-muted-foreground">{project.side === "ai" ? "AI engineering" : "Full-stack"}</p>
               <h3 className="font-semibold text-lg">{project.title}</h3>
               <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
                 {project.description}

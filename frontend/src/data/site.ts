@@ -26,11 +26,22 @@ export const facts = [
 ] as const;
 
 export const nav = [
-  { id: "work", label: "Work" },
+  { id: "full-stack", label: "Full-stack" },
+  { id: "live-sites", label: "Live sites" },
+  { id: "ai", label: "AI" },
   { id: "capabilities", label: "Capabilities" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+// Zoro's three swords, each guarding one side of the work (named homage; the models are original)
+export const swords = [
+  { id: "wado", name: "Wado Ichimonji", kanji: "和道一文字", section: "full-stack", guards: "Full-stack work" },
+  { id: "kitetsu", name: "Sandai Kitetsu", kanji: "三代鬼徹", section: "live-sites", guards: "Live client sites" },
+  { id: "enma", name: "Enma", kanji: "閻魔", section: "ai", guards: "AI engineering" },
+] as const;
+
+export type SwordId = (typeof swords)[number]["id"];
 
 // `evidence` lists lowercase keywords matched against a project's stack and company; a match proves the capability.
 export const capabilities = [

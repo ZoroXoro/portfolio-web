@@ -17,7 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
           // Clipboard blocked: the visible mailto link still works
         }
       }}
-      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-background/80 hover:text-background"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground/80 hover:text-foreground"
     >
       {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
       <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>

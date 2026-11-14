@@ -79,8 +79,8 @@ export default function ContactForm({ email }: { email: string }) {
         </motion.div>
         <div>
           <p className="wide text-2xl font-bold">Delivered.</p>
-          <p className="mt-2 max-w-[42ch] text-background/75">
-            Your message is in my inbox. I’ll reply to <span className="text-background">{sentTo}</span>.
+          <p className="mt-2 max-w-[42ch] text-foreground/75">
+            Your message is in my inbox. I’ll reply to <span className="text-foreground">{sentTo}</span>.
           </p>
         </div>
         <button
@@ -96,7 +96,7 @@ export default function ContactForm({ email }: { email: string }) {
 
   const field = (f: Field, label: string, input: React.ReactNode) => (
     <div>
-      <label htmlFor={`contact-${f}`} className="label text-background/70">
+      <label htmlFor={`contact-${f}`} className="label text-foreground/70">
         {label}
       </label>
       {input}
@@ -109,7 +109,7 @@ export default function ContactForm({ email }: { email: string }) {
   );
 
   const inputClass =
-    "mt-2 block w-full border-0 border-b border-background/35 bg-transparent px-0 py-3 text-lg text-background caret-background placeholder:text-background/45 transition-colors focus:border-background focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[#ffb4a8]";
+    "mt-2 block w-full border-0 border-b border-foreground/35 bg-transparent px-0 py-3 text-lg text-foreground caret-foreground placeholder:text-foreground/45 transition-colors focus:border-foreground focus:outline-none focus-visible:outline-none aria-[invalid=true]:border-[#ffb4a8]";
 
   const common = (f: Field) => ({
     id: `contact-${f}`,
@@ -161,12 +161,12 @@ export default function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex h-13 items-center gap-3 bg-background px-7 text-base font-semibold text-foreground transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] disabled:cursor-progress disabled:opacity-70"
+          className="group inline-flex h-13 items-center gap-3 bg-foreground px-7 text-base font-semibold text-lacquer transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] disabled:cursor-progress disabled:opacity-70"
         >
           {status === "sending" ? "Sending…" : "Send message"}
           <ArrowRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
         </button>
-        <p aria-live="polite" className="text-sm text-background/70">
+        <p aria-live="polite" className="text-sm text-foreground/70">
           {slow ? "Still sending — the server wakes up when it’s been idle. This can take up to a minute." : ""}
         </p>
       </div>
