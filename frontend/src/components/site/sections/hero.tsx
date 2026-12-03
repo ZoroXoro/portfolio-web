@@ -28,11 +28,16 @@ export default function Hero({ counts }: { counts: Record<SwordId, string> }) {
               Get in touch
               <ArrowRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
             </a>
-            <a href="/resume" target="_blank" rel="noopener" className={action}>
-              Resume
-              <ArrowUpRight size={18} aria-hidden className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              <span className="sr-only">(PDF, opens in a new tab)</span>
-            </a>
+            {[
+              { href: "/resume", label: "Developer resume" },
+              { href: "/resume?role=genai", label: "GenAI resume" },
+            ].map((r) => (
+              <a key={r.href} href={r.href} target="_blank" rel="noopener" className={action}>
+                {r.label}
+                <ArrowUpRight size={18} aria-hidden className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <span className="sr-only">(PDF, opens in a new tab)</span>
+              </a>
+            ))}
           </div>
         </div>
 

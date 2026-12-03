@@ -5,6 +5,7 @@ import { shippedSites } from "@/data/shipped-sites";
 import { swords } from "@/data/site";
 import { cn } from "@/lib/utils";
 import Cut from "../dojo/cut";
+import SectionArt from "../section-art";
 import BladeStrip from "../dojo/strip";
 import ShippedIndex from "../shipped-index";
 import { Cord, SpecimenList } from "../specimen";
@@ -17,8 +18,9 @@ type Sword = (typeof swords)[number];
 function SwordWall({ sword, title, note, className, children }: { sword: Sword; title: string; note: string; className?: string; children: ReactNode }) {
   const id = sword.section;
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-16", className)}>
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 border-t border-rule pt-6 sm:gap-x-8">
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative scroll-mt-16", className)}>
+      <SectionArt section={id} className="-top-6 lg:-mx-36" />
+      <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 border-t border-rule pt-6 sm:gap-x-8">
         <p
           lang="ja"
           aria-hidden
@@ -36,7 +38,7 @@ function SwordWall({ sword, title, note, className, children }: { sword: Sword; 
         </div>
         <BladeStrip id={sword.id} className="mt-2" />
       </div>
-      <div className="relative">
+      <div className="relative z-[1]">
         <div aria-hidden className="shoji">
           <span />
           <span />
@@ -47,7 +49,7 @@ function SwordWall({ sword, title, note, className, children }: { sword: Sword; 
   );
 }
 
-function Pending({ message, profile, blanks }: { message: string; profile: Profile; blanks?: boolean }) {
+function Pending({ message, profile, blanks, resume = "/resume" }: { message: string; profile: Profile; blanks?: boolean; resume?: string }) {
   return (
     <div className="pt-6">
       {blanks && (
@@ -63,7 +65,7 @@ function Pending({ message, profile, blanks }: { message: string; profile: Profi
       <div className="max-w-[60ch] py-12">
         <p className="text-lg">{message} Meanwhile, the resume covers the same work.</p>
         <div className="mt-6 flex flex-wrap gap-x-6">
-          <a href="/resume" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
+          <a href={resume} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
             Resume <ArrowUpRight size={16} aria-hidden />
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
@@ -105,7 +107,7 @@ export default function Work({ specimens, profile }: { specimens: Specimen[] | n
         {ai.length > 0 ? (
           <SpecimenList specimens={ai} fill />
         ) : (
-          <Pending message={specimens ? "AI projects are being written up." : unavailable} profile={profile} blanks />
+          <Pending message={specimens ? "AI projects are being written up." : unavailable} profile={profile} blanks resume="/resume?role=genai" />
         )}
       </SwordWall>
     </div>

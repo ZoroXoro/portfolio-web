@@ -3,6 +3,7 @@ import Cut from "../dojo/cut";
 import type { Profile } from "@/lib/portfolio";
 import ContactForm from "../contact-form";
 import CopyEmail from "../copy-email";
+import SectionArt from "../section-art";
 
 export default function Contact({ profile }: { profile: Profile }) {
   const channels = [
@@ -14,8 +15,9 @@ export default function Contact({ profile }: { profile: Profile }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 lacquer">
-      <div className="shell grid gap-x-6 gap-y-14 py-[var(--section)] lg:grid-cols-12">
+    <section id="contact" aria-labelledby="contact-title" className="lacquer relative scroll-mt-16">
+      <SectionArt section="contact" className="bottom-0" />
+      <div className="shell relative z-[1] grid gap-x-6 gap-y-14 py-[var(--section)] lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id="contact-title" className="brush max-w-[14ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.08]">
             <Cut>Hiring, or have something to build?</Cut>

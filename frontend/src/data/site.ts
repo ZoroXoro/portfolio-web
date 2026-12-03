@@ -20,7 +20,7 @@ export const site = {
 
 export const facts = [
   { label: "Based", value: "Mumbai, India" },
-  { label: "Practice", value: "Co-founder, Fusionexlabs" },
+  { label: "Role", value: "Full-stack developer, DigitioHub" },
   { label: "Builds", value: "Web, mobile and back end" },
   { label: "Now", value: "RAG pipelines and LLM agents" },
 ] as const;
@@ -42,6 +42,17 @@ export const swords = [
 ] as const;
 
 export type SwordId = (typeof swords)[number]["id"];
+
+// Character art at the head of a section, keyed by section id: transparent PNGs in public/zoro/.
+// A section without an entry shows none.
+export const sectionArt: Record<string, { src: string; width: number; height: number; side: "left" | "right" }> = {
+  "full-stack": { src: "/zoro/dressrosa.png", width: 896, height: 896, side: "right" },
+  "live-sites": { src: "/zoro/wano.png", width: 896, height: 896, side: "right" },
+  ai: { src: "/zoro/haki.png", width: 896, height: 896, side: "right" },
+  capabilities: { src: "/zoro/thriller-bark.png", width: 896, height: 896, side: "right" },
+  about: { src: "/zoro/back.png", width: 896, height: 896, side: "right" },
+  contact: { src: "/zoro/asura.png", width: 896, height: 896, side: "right" },
+};
 
 // `evidence` lists lowercase keywords matched against a project's stack and company; a match proves the capability.
 export const capabilities = [
@@ -86,9 +97,44 @@ export const about = {
     "I like owning a product from the first conversation to the release: the data model, the API, the interface, the store listing. Most of what I’ve shipped was built for businesses that needed it running — a fruit importer, a therapy clinic, a composites factory.",
     "That keeps me honest about the unglamorous parts: admin panels people can actually use, stock numbers that reconcile, pages that load on a phone. I’m now bringing the same standard to LLM work — retrieval pipelines and tool-using assistants that hold up with real users.",
   ],
+  // Newest first; `current` marks roles still running
+  experience: [
+    {
+      role: "Full-stack developer",
+      company: "DigitioHub",
+      location: "Mumbai",
+      period: "Aug 2026 – present",
+      current: true,
+      points: [
+        "Build and ship client websites and web apps end to end, from design through deployment.",
+      ],
+    },
+    {
+      role: "Data analyst & software developer",
+      company: "Himalaya Composites Pvt Ltd",
+      location: "Ahmedabad",
+      period: "Feb – Apr 2026",
+      current: false,
+      points: [
+        "Analyse raw-material data behind daily production.",
+        "Built a store inventory system that tracks the items and raw materials used each day.",
+        "Built an ERP covering stock, production and dispatch, with an auditable history.",
+        "Rebuilt the company website with an admin side for updates.",
+      ],
+    },
+    {
+      role: "Co-founder & full-stack developer",
+      company: "Fusionexlabs",
+      location: "Mumbai",
+      period: "2024 – present",
+      current: true,
+      points: [
+        "Lolo Fruits: wholesale fruit marketplace site and subscription Flutter app on Firebase (Apr 2025 – Mar 2026).",
+        "Dr. Pooja’s Rehab & Therapy Clinic: Next.js site with an assistant for bookings and clinic questions (Oct – Dec 2025).",
+      ],
+    },
+  ],
   record: [
-    { label: "Practice", value: "Co-founder & full-stack developer, Fusionexlabs", meta: "2024 – present" },
-    { label: "Recently", value: "Data analyst & software developer, Himalaya Composites", meta: "2026" },
     { label: "Education", value: "BSc Computer Science, Patkar Varde College", meta: "2022 – 2025" },
     { label: "Recognition", value: "DIPAM Intercollegiate Project Competition, 2nd prize", meta: "Dec 2024" },
     { label: "Languages", value: "English, Hindi, Marathi, German (A2)", meta: "" },

@@ -80,16 +80,21 @@ export interface Certificate {
   src: string | null;
 }
 
+// At runtime a failed ISR revalidation that throws keeps the last good page; returning null
+// instead cached "couldn't be loaded" over it every time Render's free tier was asleep.
+const keepStaleOnError = process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build";
+
 async function getJSON<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${API_URL}${path}`, {
       next: { revalidate: REVALIDATE_SECONDS },
-      // Render's free tier can take ~50s to wake; don't hang a build longer than this
-      signal: AbortSignal.timeout(25_000),
+      // Render's free tier can take ~50s to wake
+      signal: AbortSignal.timeout(60_000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
     return (await res.json()) as T;
-  } catch {
+  } catch (error) {
+    if (keepStaleOnError) throw error;
     return null;
   }
 }

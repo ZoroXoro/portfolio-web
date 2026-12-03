@@ -4,11 +4,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { about, site } from "@/data/site";
 import Attest from "../attest";
+import SectionArt from "../section-art";
 
 export default function About({ certificateCount }: { certificateCount: number | null }) {
   return (
-    <section id="about" aria-labelledby="about-title" className="shell scroll-mt-16 py-[var(--section)]">
-      <div className="grid gap-x-6 gap-y-12 lg:grid-cols-12">
+    <section id="about" aria-labelledby="about-title" className="shell relative scroll-mt-16 py-[var(--section)]">
+      <SectionArt section="about" className="top-24 lg:-mr-40" />
+      <div className="relative z-[1] grid gap-x-6 gap-y-12 lg:grid-cols-12">
         <figure className="max-w-sm lg:col-span-4">
           <div className="relative aspect-[4/5] overflow-hidden border border-foreground/85">
             <Image
@@ -33,6 +35,28 @@ export default function About({ certificateCount }: { certificateCount: number |
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
+          <h3 className="label mt-12 text-muted-foreground">Experience</h3>
+          <ol className="mt-3 border-t border-rule">
+            {about.experience.map((e) => (
+              <li key={e.company} className="grid gap-x-6 gap-y-1 border-b border-border py-5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                <p className="tabular-nums text-muted-foreground">
+                  {e.period}
+                  {e.current && <span className="label ml-2 text-seal">Now</span>}
+                </p>
+                <div>
+                  <p className="wide text-lg font-bold leading-snug">{e.role}</p>
+                  <p className="text-muted-foreground">
+                    {e.company} · {e.location}
+                  </p>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
+                    {e.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
           <Attest
             className="mt-10"
             rows={about.record.map((r) => ({

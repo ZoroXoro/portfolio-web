@@ -1,7 +1,7 @@
 // Live sites shown under "More live sites" in Work. Unlike the admin-managed projects,
 // these live in the repo: edit this list to add or remove one.
 // Descriptions paraphrase each site's own homepage; screenshots in public/work/sites/
-// are first-viewport captures of the live sites (1440px wide, October 2026).
+// are first-viewport captures of the live sites (1440px wide; October 2026, Lolo and SecureDoc December 2026).
 
 export interface ShippedSite {
   slug: string;
@@ -11,6 +11,18 @@ export interface ShippedSite {
 }
 
 export const shippedSites: ShippedSite[] = [
+  {
+    slug: "lolo-fruits",
+    name: "Lolo Fruits",
+    summary: "A marketplace listing imported fruit for wholesale buyers, with cold storage, transport and on-ground agents, plus a companion Flutter app.",
+    url: "https://www.lolofruits.com/",
+  },
+  {
+    slug: "dr-poojas-clinic",
+    name: "Dr. Pooja’s Rehab & Therapy Clinic",
+    summary: "A rehabilitation and therapy clinic’s site, with an assistant that answers visitor questions and helps book appointments.",
+    url: "https://www.drpoojasclinic.com/",
+  },
   {
     slug: "sunil-cricket-academy",
     name: "Sunil Cricket Academy",

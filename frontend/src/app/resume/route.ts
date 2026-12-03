@@ -1,13 +1,6 @@
-import { dataUrlResponse, getProfile } from "@/lib/portfolio";
-import { site } from "@/data/site";
-
-// The admin-uploaded resume wins; public/resume.pdf is the fallback.
-export async function GET(req: Request) {
-  const { resumeUrl } = await getProfile();
-  if (resumeUrl.startsWith("data:")) {
-    const filename = `${site.legalName.replace(/\s+/g, "-")}-Resume.pdf`;
-    return dataUrlResponse(resumeUrl, { "Content-Disposition": `inline; filename="${filename}"` });
-  }
-  if (/^https?:\/\//.test(resumeUrl)) return Response.redirect(resumeUrl, 307);
-  return Response.redirect(new URL("/resume.pdf", req.url), 307);
+// One resume per role, shipped in public/resumes/: ?role=genai for AI roles, otherwise software development.
+export function GET(req: Request) {
+  const genai = new URL(req.url).searchParams.get("role") === "genai";
+  const file = genai ? "Harsh_Kamble_GenAI_Engineer.pdf" : "Harsh_Kamble_Software_Developer.pdf";
+  return Response.redirect(new URL(`/resumes/${file}`, req.url), 307);
 }

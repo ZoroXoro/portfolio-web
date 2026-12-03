@@ -366,3 +366,43 @@ body:has(.dojo) {
     .shoji > span:last-child { right: 0; animation-name: shoji-r; }
   }
 }
+
+/* Live sites on a turning drum: n plaques evenly round a cylinder whose radius just fits them */
+.drum-stage {
+  --card: clamp(15rem, 24vw, 19rem);
+  --radius: calc(var(--card) / 2 / tan(180deg / var(--n)) + 1.75rem);
+  --spin: calc(var(--n) * 6s);
+  perspective: 2200px;
+  perspective-origin: 50% 25%;
+  overflow-x: clip;
+  overflow-clip-margin: var(--gutter);
+  padding-bottom: 2rem;
+  /* Plaques fade as they turn away into the dark */
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.drum {
+  display: grid;
+  width: var(--card);
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--radius) * -1));
+  animation: drum-spin var(--spin) linear infinite;
+}
+.drum > li {
+  grid-area: 1 / 1;
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--radius));
+  backface-visibility: hidden;
+}
+.drum-stage:hover .drum {
+  animation-play-state: paused;
+}
+/* Keyboard focus: stop and turn the focused plaque to face the viewer */
+.drum[data-focused] {
+  animation: none;
+  transform: translateZ(calc(var(--radius) * -1)) rotateY(calc(var(--at) * -360deg / var(--n)));
+  transition: transform 0.6s var(--ease-out);
+}
+@keyframes drum-spin {
+  from { transform: translateZ(calc(var(--radius) * -1)) rotateY(0deg); }
+  to { transform: translateZ(calc(var(--radius) * -1)) rotateY(-360deg); }
+}

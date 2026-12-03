@@ -3,6 +3,7 @@ import Cut from "../dojo/cut";
 import { shippedSites } from "@/data/shipped-sites";
 import type { Specimen } from "@/lib/portfolio";
 import { TransitionLink } from "../transition-link";
+import SectionArt from "../section-art";
 
 function proofs(keywords: readonly string[], specimens: Specimen[]) {
   return specimens.filter((s) => {
@@ -13,8 +14,9 @@ function proofs(keywords: readonly string[], specimens: Specimen[]) {
 
 export default function Capabilities({ specimens }: { specimens: Specimen[] }) {
   return (
-    <section id="capabilities" aria-labelledby="cap-title" className="lacquer scroll-mt-16 py-[var(--section)]">
-      <div className="shell">
+    <section id="capabilities" aria-labelledby="cap-title" className="lacquer relative scroll-mt-16 py-[var(--section)]">
+      <SectionArt section="capabilities" className="top-10" />
+      <div className="shell relative z-[1]">
         <div className="grid gap-x-6 gap-y-4 border-t border-rule pt-5 lg:grid-cols-12">
           <h2 id="cap-title" className="brush text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.05] lg:col-span-5">
             <Cut>What I build</Cut>
